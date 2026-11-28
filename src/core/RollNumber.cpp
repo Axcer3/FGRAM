@@ -1,50 +1,75 @@
 #include "core/RollNumber.h"
-
 #include <cctype>
-#include <ostream>
+using namespace std;
 
-std::string RollNumber::normalise(const std::string& text) {
-    std::string out;
-    for (char c : text)
-        if (!std::isspace(static_cast<unsigned char>(c)))
-            out += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+string RollNumber::normalise(const string& text) {
+    string out;
+
+    for (int i = 0; i < text.size(); i++) {
+        char c = text[i];
+
+        if (!isspace(c)) {
+            out += toupper(c);
+        }
+    }
+
     return out;
 }
 
-bool RollNumber::isValid(const std::string& raw) {
-    std::string t = normalise(raw);
-    if (t.size() != 8) return false;
-    auto digit = [&](int i) { return std::isdigit(static_cast<unsigned char>(t[i])) != 0; };
-    if (std::string("klpifm").find(t[0]) == std::string::npos) return false;   // campus letter
-    if (!digit(1) || !digit(2)) return false;                                   // admission year
-    if (t[3] != '-') return false;
-    return digit(4) && digit(5) && digit(6) && digit(7);                        // serial
+bool RollNumber::isValid(const string& raw) {
+    string t = normalise(raw);
+
+    if (t.size() != 8)
+        return false;
+
+    if (!isdigit(t[0]) || !isdigit(t[1]))
+        return false;
+
+    string campuses = "KLPIFM";
+    bool found = false;
+
+    for (int i = 0; i < campuses.size(); i++) {
+        if (campuses[i] == t[2]) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+        return false;
+
+    if (t[3] != '-')
+        return false;
+
+    if (!isdigit(t[4]) || !isdigit(t[5]) ||
+        !isdigit(t[6]) || !isdigit(t[7]))
+        return false;
+
+    return true;
 }
 
-RollNumber::RollNumber(const std::string& text) {
+RollNumber::RollNumber(const string& text) {
     text_ = normalise(text);
     valid_ = isValid(text_);
 }
 
 int RollNumber::admissionYear() const {
-    if (!valid_) return 0;
-    return 2000 + (text_[1] - '0') * 10 + (text_[2] - '0');
+    if (!valid_)
+        return 0;
+
+    return 2000 + (text_[0] - '0') * 10 + (text_[1] - '0');
 }
 
-std::string RollNumber::campus() const {
-    if (!valid_) return "";
-    switch (text_[0]) {
-        case 'k': return "Karachi";
-        case 'l': return "Lahore";
-        case 'p': return "Peshawar";
-        case 'i': return "Islamabad";
-        case 'f': return "Faisalabad";
-        case 'm': return "Multan";
-    }
+string RollNumber::campus() const {
+    if (!valid_)
+        return "";
+
+    if (text_[2] == 'K') return "Karachi";
+    if (text_[2] == 'L') return "Lahore";
+    if (text_[2] == 'P') return "Peshawar";
+    if (text_[2] == 'I') return "Islamabad";
+    if (text_[2] == 'F') return "Faisalabad";
+    if (text_[2] == 'M') return "Multan";
+
     return "";
 }
-
-bool operator==(const RollNumber& a, const RollNumber& b) { return a.text_ == b.text_; }
-bool operator!=(const RollNumber& a, const RollNumber& b) { return !(a == b); }
-bool operator<(const RollNumber& a, const RollNumber& b) { return a.text_ < b.text_; }
-std::ostream& operator<<(std::ostream& os, const RollNumber& r) { return os << r.text_; }

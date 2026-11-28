@@ -1,8 +1,7 @@
 #pragma once
 #include "core/Time.h"
 
-// X9: a daily period (in whole hours, local time) during which calm mode keeps quiet. A value
-// class with its own rule: it may wrap past midnight (22 -> 7). start == end means "off".
+
 class QuietHours {
 public:
     QuietHours() = default;

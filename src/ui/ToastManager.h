@@ -7,9 +7,7 @@
 #include "ui/Navigator.h"
 #include "ui/Rect.h"
 
-// Short messages that fade away on their own (T4). A toast may carry one action button
-// ("Undo"), which is how every take-back action (I7, M4) is offered. The same class serves
-// the whole program, so feedback looks and behaves the same everywhere.
+
 class ToastManager {
 public:
     void show(const std::string& message, ToastKind kind);
