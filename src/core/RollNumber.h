@@ -1,25 +1,24 @@
 #pragma once
 #include <string>
 
-// A FAST-NUCES roll number such as "23K-0001": two-digit admission year,
-// a campus letter (K, L, P, I, F, M) and a four-digit serial.
+using namespace std;
 class RollNumber {
 public:
     RollNumber() = default;
-    explicit RollNumber(const std::string& text);
+    explicit RollNumber(const string& text);
 
-    static bool isValid(const std::string& text);
-    static std::string normalise(const std::string& text);  // trims, upper-cases
+    static bool isValid(const string& text);
+    static string normalise(const string& text);  // trims, upper-cases
 
     bool valid() const { return valid_; }
-    const std::string& str() const { return text_; }
+    const string& str() const { return text_; }
     int admissionYear() const;  // 2023 for "23K-0001", 0 when invalid
-    std::string campus() const; // "Karachi", "Lahore", ... or ""
+    string campus() const; // "Karachi", "Lahore", ... or ""
 
     bool operator==(const RollNumber& o) const { return text_ == o.text_; }
     bool operator!=(const RollNumber& o) const { return text_ != o.text_; }
 
 private:
-    std::string text_;
+    string text_;
     bool valid_ = false;
 };
