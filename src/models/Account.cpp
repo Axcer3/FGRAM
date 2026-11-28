@@ -1,58 +1,55 @@
 #include "models/Account.h"
-
 #include "models/BadgeCatalog.h"
-
-#include <algorithm>
 #include <stdexcept>
-
 #include "core/PasswordHasher.h"
 #include "core/TextUtil.h"
+using namespace std;
 
-std::string Account::usernameProblem(const std::string& name) {
+string Account::usernameProblem(const string& name) {
     return TextUtil::isValidUsername(name) ? "" : "Username: 3-20 characters, a-z, 0-9, _ or . only.";
 }
 
-std::string Account::displayNameProblem(const std::string& name) {
-    std::string t = TextUtil::trim(name);
+string Account::displayNameProblem(const string& name) {
+    string t = TextUtil::trim(name);
     return (t.empty() || t.size() > 30) ? "Enter a name (1-30 characters)." : "";
 }
 
-std::string Account::passwordProblem(const std::string& plain) {
+string Account::passwordProblem(const string& plain) {
     return plain.size() < 6 ? "Password must be at least 6 characters." : "";
 }
 
-Account::Account(const std::string& username, const std::string& displayName) : createdAt_(Time::now()) {
-    if (!setUsername(username)) throw std::invalid_argument(usernameProblem(username));
-    if (!setDisplayName(displayName)) throw std::invalid_argument(displayNameProblem(displayName));
-    avatarSeed_ = static_cast<int>(username.size() * 7 + (username.empty() ? 0 : username[0]));
+Account::Account(const string& username, const string& displayName) : createdAt_(Time::now()) {
+    if (!setUsername(username)) throw invalid_argument(usernameProblem(username));
+    if (!setDisplayName(displayName)) throw invalid_argument(displayNameProblem(displayName));
+    avatarSeed_ = (int)(username.size() * 7 + (username.empty() ? 0 : username[0]));
 }
 
-bool Account::setUsername(const std::string& name) {
+bool Account::setUsername(const string& name) {
     if (!usernameProblem(name).empty()) return false;
     username_ = name;
     return true;
 }
 
-bool Account::setDisplayName(const std::string& name) {
+bool Account::setDisplayName(const string& name) {
     if (!displayNameProblem(name).empty()) return false;
     displayName_ = TextUtil::trim(name);
     return true;
 }
 
-bool Account::setBio(const std::string& bio) {
+bool Account::setBio(const string& bio) {
     if (bio.size() > 150) return false;
     bio_ = bio;
     return true;
 }
 
-bool Account::setPassword(const std::string& plain) {
+bool Account::setPassword(const string& plain) {
     if (!passwordProblem(plain).empty()) return false;
     salt_ = PasswordHasher::makeSalt();
     hash_ = PasswordHasher::hash(plain, salt_);
     return true;
 }
 
-bool Account::checkPassword(const std::string& plain) const {
+bool Account::checkPassword(const string& plain) const {
     if (salt_.empty()) return false;
     return PasswordHasher::verify(plain, salt_, hash_);
 }
@@ -77,20 +74,26 @@ BadgeStats Account::badgeStats(int postCount, int followerCount, int likesReceiv
     return s;
 }
 
-std::vector<std::string> Account::badges(int postCount, int followerCount, const Time& now, int likesReceived) const {
+vector<string> Account::badges(int postCount, int followerCount, const Time& now, int likesReceived) const {
     return BadgeCatalog::earnedNames(badgeStats(postCount, followerCount, likesReceived, now));
 }
 
-
-
-
-
-
-void Account::addRecentSearch(const std::string& query) {
-    std::string q = TextUtil::trim(query);
+void Account::addRecentSearch(const string& query) {
+    string q = TextUtil::trim(query);
     if (q.empty()) return;
-    recent_.erase(std::remove(recent_.begin(), recent_.end(), q), recent_.end());
+
+    // Remove if already present
+    for (int i = 0; i < (int)recent_.size(); i++) {
+        if (recent_[i] == q) {
+            recent_.erase(recent_.begin() + i);
+            break;
+        }
+    }
+
+    // Insert at front
     recent_.insert(recent_.begin(), q);
+
+    // Keep at most kMaxRecent
     if (recent_.size() > kMaxRecent) recent_.pop_back();
 }
 
@@ -130,7 +133,7 @@ bool Account::visibleTo(int viewerId, const SocialGraph& g) const {
 bool Account::contentVisibleTo(int viewerId, const SocialGraph& g) const {
     if (viewerId == id()) return true;
     if (!visibleTo(viewerId, g)) return false;
-    return !private_ || g.isFollowing(viewerId, id());   // a private account shows only to approved followers
+    return !private_ || g.isFollowing(viewerId, id());
 }
 
 bool Account::feedShows(int viewerId, const SocialGraph& g) const {
@@ -142,9 +145,12 @@ bool Account::commentVisible(int commenterId, int viewerId, const SocialGraph& g
     return viewerId == id() || viewerId == commenterId;
 }
 
-bool Account::removeRecentSearch(const std::string& query) {
-    auto it = std::find(recent_.begin(), recent_.end(), query);
-    if (it == recent_.end()) return false;
-    recent_.erase(it);
-    return true;
-}
+bool Account::removeRecentSearch(const string& query) {
+    for (int i = 0; i < (int)recent_.size(); i++) {
+        if (recent_[i] == query) {
+            recent_.erase(recent_.begin() + i);
+            return true;
+        }
+    }
+    return false;
+}   
