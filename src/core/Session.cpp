@@ -1,6 +1,5 @@
 #include "core/Session.h"
-
-#include <algorithm>
+using namespace std;
 
 Session& Session::instance() {
     static Session s;
@@ -13,11 +12,17 @@ void Session::login(int userId) {
 }
 
 void Session::remember(int userId) {
-    if (std::find(remembered_.begin(), remembered_.end(), userId) == remembered_.end())
-        remembered_.push_back(userId);
+    for (int i = 0; i < (int)remembered_.size(); i++)
+        if (remembered_[i] == userId) return;
+    remembered_.push_back(userId);
 }
 
 void Session::forget(int userId) {
-    remembered_.erase(std::remove(remembered_.begin(), remembered_.end(), userId), remembered_.end());
+    for (int i = 0; i < (int)remembered_.size(); i++) {
+        if (remembered_[i] == userId) {
+            remembered_.erase(remembered_.begin() + i);
+            break;
+        }
+    }
     if (userId_ == userId) userId_ = 0;
-}
+}   
