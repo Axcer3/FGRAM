@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>raylib</id>
+    <version>5.0.0</version>
+    <title>raylib Game Programming Library</title>
+    <authors>Ramon Santamaria, Rob Loach, Samuel Gomes and contributors</authors>
+    <owners>Samuel Gomes</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="file">build\native\LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <icon>build\native\raylib_128x128.png</icon>
+    <readme>build\native\README.md</readme>
+    <projectUrl>https://github.com/a740g/raylib-Nuget</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/raysan5/raylib/master/logo/raylib_128x128.png</iconUrl>
+    <description>raylib is a simple and easy-to-use library to enjoy videogames programming. raylib is highly inspired by Borland BGI graphics lib and by XNA framework and it's specially well suited for prototyping, tooling, graphical applications, embedded systems and education. NOTE for ADVENTURERS: raylib is a programming library to enjoy videogames programming; no fancy interface, no visual helpers, no debug button... just coding in the most pure spartan-programmers way. This package also includes raylib-cpp (a C++ wrapper library for raylib). This C++ header provides object-oriented wrappers around raylib's struct interfaces. raylib-cpp is not required to use raylib in C++, but the classes do bring using the raylib API more inline with C++'s language paradigm.</description>
+    <summary>This software is provided "as-is", without any express or implied warranty. In no event will the authors be held liable for any damages arising from the use of this software.</summary>
+    <releaseNotes>Please refer to the online release notes at https://raw.githubusercontent.com/raysan5/raylib/master/CHANGELOG</releaseNotes>
+    <copyright>Copyright (c) 2013-2023 Ramon Santamaria (@raysan5)</copyright>
+    <language>en-US</language>
+    <tags>Native games</tags>
+  </metadata>
+</package>

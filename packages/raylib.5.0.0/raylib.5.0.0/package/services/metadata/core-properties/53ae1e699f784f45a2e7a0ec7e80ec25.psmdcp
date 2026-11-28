@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coreProperties xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.openxmlformats.org/package/2006/metadata/core-properties">
+  <dc:creator>Ramon Santamaria,  Rob Loach,  Samuel Gomes and contributors</dc:creator>
+  <dc:description>raylib is a simple and easy-to-use library to enjoy videogames programming. raylib is highly inspired by Borland BGI graphics lib and by XNA framework and it's specially well suited for prototyping, tooling, graphical applications, embedded systems and education. NOTE for ADVENTURERS: raylib is a programming library to enjoy videogames programming; no fancy interface, no visual helpers, no debug button... just coding in the most pure spartan-programmers way. This package also includes raylib-cpp (a C++ wrapper library for raylib). This C++ header provides object-oriented wrappers around raylib's struct interfaces. raylib-cpp is not required to use raylib in C++, but the classes do bring using the raylib API more inline with C++'s language paradigm.</dc:description>
+  <dc:identifier>raylib</dc:identifier>
+  <version>5.0.0.0</version>
+  <keywords>Native games</keywords>
+  <lastModifiedBy>NuGet, Version=6.8.0.131, Culture=neutral, PublicKeyToken=31bf3856ad364e35;Microsoft Windows NT 10.0.22631.0;.NET Framework 4.7.2</lastModifiedBy>
+</coreProperties>

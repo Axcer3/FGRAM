@@ -1,0 +1,1457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="resources">
+      <UniqueIdentifier>{857898a1-1fe5-5ed2-aa63-08d1afa55df7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources\images">
+      <UniqueIdentifier>{f598b140-b521-5f26-9190-859654166dc4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{34ef91a0-2e99-5173-b93b-60637269e146}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\app">
+      <UniqueIdentifier>{80f47bc0-1f5b-5244-b4d9-e96960fc37a9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{6378827e-0dad-5ead-acd6-c1a2a78acb98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\models">
+      <UniqueIdentifier>{04aaded1-fffa-5c26-9e5b-bf4a7ac743ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\services">
+      <UniqueIdentifier>{aae71732-20ea-5b70-ac01-716e18b64c61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui">
+      <UniqueIdentifier>{e57eeba0-0081-5997-8b6e-60ee9593012b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui\actions">
+      <UniqueIdentifier>{77c1db3d-3474-53af-b3a8-ab3df6f18469}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui\bodies">
+      <UniqueIdentifier>{279294ec-841d-5084-8351-d7ecf8d36921}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui\modals">
+      <UniqueIdentifier>{440b80d1-49c8-5a9f-91d6-a7a7d9b88b7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui\postmenu">
+      <UniqueIdentifier>{441b6755-97a3-5f35-97a7-1442aa734a7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui\screens">
+      <UniqueIdentifier>{e799017b-d8d0-5620-8251-3b76cba10990}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui\widgets">
+      <UniqueIdentifier>{1a7ad016-0f26-54d8-8593-acaaff0a226c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\app\Application.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\BinaryReader.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\BinaryWriter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\BlurFilter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\BrightnessFilter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\ConfigEntry.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\ContrastFilter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\DataFileError.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Event.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\EventBus.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\EventType.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Filter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\FilterStack.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\GrayscaleFilter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Listener.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\LogEntry.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\PasswordHasher.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Picture.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\QuietHours.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\ReportEntry.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Result.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Rgba.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\RollNumber.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\SearchHit.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\SearchQuery.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Serializable.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Session.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\TagEntry.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\TextFileError.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\TextUtil.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Theme.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Time.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\TintFilter.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\TypeTag.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\UserIndexEntry.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Account.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\AdminAccount.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Badge.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\BadgeCatalog.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\BadgeStats.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\BotAccount.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\CampusVoiceBadge.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\CarouselPost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Chat.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Comment.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\CommentNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\CrowdFavouriteBadge.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\DigestNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Entity.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\EventPost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\FacultyAccount.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\FirstPostBadge.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Follow.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\FollowAcceptedNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\FollowNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Group.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\GroupRole.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Highlight.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\LikeNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Likeable.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\LostFoundPost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\MemberRole.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\MentionNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Message.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\MessageCanvas.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\MessageFactory.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\MessageNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\ModeratorRole.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\NoticeNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\NoticePost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Notification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\NotificationOpener.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\OwnerRole.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\PhotoMessage.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\PhotoPost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\PollPost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\PopularBadge.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Post.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Profile.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\ProfileSummary.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\RequestState.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Rsvp.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\SavedCollection.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\ShareMessage.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\ShareNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\SocialGraph.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\SocietyAccount.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\SocietyMembers.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\SocietyRole.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\Story.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\StoryItem.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\StoryReplyMessage.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\StoryReplyNotification.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\StreakBadge.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\StudentAccount.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\StudyGroup.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\TextMessage.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\TextPost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\models\TimeCapsulePost.h">
+      <Filter>src\models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\AccountDataOwner.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ActionHistory.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ActivityLog.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ActivityLogListener.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\BackupService.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\BoardOrder.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\CollectionManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\CommentManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\CommentNode.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ConfigFile.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\DeletePostAction.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\DigestListener.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\EventCounter.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ExportService.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\FeedOrder.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\FeedService.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\FileManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\FollowManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\FollowingOnlyOrder.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\GroupManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ImageStore.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\MessageManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ModelFactory.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ModerationLogListener.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\MostLikedOrder.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\NewestFirstOrder.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\NotificationManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\PostDraft.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\PostFactory.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\PostManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ReactAction.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ReportLog.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\Repository.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\SampleData.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\SearchEngine.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\Services.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\SettingsManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\StartupChecker.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\StoryManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\TextIndex.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\TextLog.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\UndoableAction.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\UnsendMessageAction.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\UsageTracker.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\UserManager.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\AppContext.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\BarAction.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\Gfx.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\ImageCache.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\InputState.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\MenuItem.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\Navigator.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\PostActions.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\Rect.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\ReminderListener.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\Screen.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\ScreenFactory.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\ScreenManager.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\ScreenOpener.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\Style.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\ToastManager.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\UserActions.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\ActionRegistry.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\BackAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\FullscreenAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\LayoutOverlayAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\NewPostAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\RefreshAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\SwitchTabAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\ToggleThemeAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\actions\UiAction.h">
+      <Filter>src\ui\actions</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\CapsuleBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\EventBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\LostFoundBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\NoticeBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\PhotoBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\PollBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\PostBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\bodies\TextBody.h">
+      <Filter>src\ui\bodies</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\modals\ConfirmDialog.h">
+      <Filter>src\ui\modals</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\modals\MenuDialog.h">
+      <Filter>src\ui\modals</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\modals\Modal.h">
+      <Filter>src\ui\modals</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\modals\PromptDialog.h">
+      <Filter>src\ui\modals</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\ArchiveMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\CollectionMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\DeleteMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\EditMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\MuteMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\PinMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\PostMenu.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\PostMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\ProfileMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\PublishMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\ReportMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\SaveMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\postmenu\ShareMenuAction.h">
+      <Filter>src\ui\postmenu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\ActivityLogScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\BoardScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\ChatListScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\ChatScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\CreatePostScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\EditProfileScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\ExploreScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\GroupScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\HomeScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\LoginScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\MainScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\NotificationsScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\PeopleListScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\PostDetailScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\PostListScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\ProfileScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\ReportsScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\SettingsScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\SignUpScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\SocietiesScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\SocietyScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\StoryViewerScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\StudyGroupsScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screens\TagFeedScreen.h">
+      <Filter>src\ui\screens</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\BubbleCanvas.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\Button.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\ChatRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\ChipGroup.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\CommentRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\EmptyState.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\FeedView.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\FilterEditor.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\GroupRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\HighlightRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\ImagePicker.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\Label.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\ListView.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\MessageBubble.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\NoticeBanner.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\NotificationRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\PostCard.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\PostGridRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\PostPreview.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\ProfileHeader.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\RecentSearchRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\RichText.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\RowAction.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\Spacer.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\StoryRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\TextField.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\Toggle.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\UserRow.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\Widget.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\widgets\WidgetRef.h">
+      <Filter>src\ui\widgets</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\app\Application.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="src\app\main.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\BinaryReader.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\BinaryWriter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\BlurFilter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\BrightnessFilter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\ConfigEntry.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\ContrastFilter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\DataFileError.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Event.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\EventBus.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Filter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\FilterStack.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\GrayscaleFilter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\LogEntry.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\PasswordHasher.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Picture.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\QuietHours.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\ReportEntry.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\RollNumber.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\SearchHit.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\SearchQuery.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Session.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\TagEntry.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\TextFileError.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\TextUtil.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Theme.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Time.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\TintFilter.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\UserIndexEntry.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Account.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\AdminAccount.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Badge.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\BadgeCatalog.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\BotAccount.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\CampusVoiceBadge.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\CarouselPost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Chat.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Comment.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\CommentNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\CrowdFavouriteBadge.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\DigestNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\EventPost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\FacultyAccount.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\FirstPostBadge.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Follow.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\FollowAcceptedNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\FollowNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Group.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\GroupRole.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Highlight.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\LikeNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Likeable.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\LostFoundPost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\MemberRole.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\MentionNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Message.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\MessageFactory.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\MessageNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\ModeratorRole.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\NoticeNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\NoticePost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Notification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\OwnerRole.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\PhotoMessage.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\PhotoPost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\PollPost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\PopularBadge.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Post.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Profile.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\ProfileSummary.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\SavedCollection.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\ShareMessage.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\ShareNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\SocietyAccount.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\SocietyMembers.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\Story.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\StoryItem.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\StoryReplyMessage.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\StoryReplyNotification.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\StreakBadge.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\StudentAccount.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\StudyGroup.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\TextMessage.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\TextPost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\TimeCapsulePost.cpp">
+      <Filter>src\models</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ActionHistory.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ActivityLog.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ActivityLogListener.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\BackupService.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\BoardOrder.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\CollectionManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\CommentManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ConfigFile.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\DeletePostAction.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\DigestListener.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\EventCounter.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ExportService.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\FeedService.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\FileManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\FollowManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\FollowingOnlyOrder.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\GroupManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ImageStore.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\MessageManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ModelFactory.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ModerationLogListener.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\MostLikedOrder.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\NewestFirstOrder.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\NotificationManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\PostFactory.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\PostManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ReactAction.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\ReportLog.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\SampleData.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\SearchEngine.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\Services.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\SettingsManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\StartupChecker.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\StoryManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\TextIndex.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\TextLog.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\UnsendMessageAction.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\UsageTracker.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\UserManager.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\Gfx.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ImageCache.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\InputState.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\PostActions.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ReminderListener.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\Screen.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ScreenFactory.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ScreenManager.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ScreenOpener.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\ToastManager.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\UserActions.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\ActionRegistry.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\BackAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\FullscreenAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\LayoutOverlayAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\NewPostAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\RefreshAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\SwitchTabAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\actions\ToggleThemeAction.cpp">
+      <Filter>src\ui\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\CapsuleBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\EventBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\LostFoundBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\NoticeBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\PhotoBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\PollBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\PostBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\bodies\TextBody.cpp">
+      <Filter>src\ui\bodies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\modals\ConfirmDialog.cpp">
+      <Filter>src\ui\modals</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\modals\MenuDialog.cpp">
+      <Filter>src\ui\modals</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\modals\Modal.cpp">
+      <Filter>src\ui\modals</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\modals\PromptDialog.cpp">
+      <Filter>src\ui\modals</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\ArchiveMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\CollectionMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\DeleteMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\EditMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\MuteMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\PinMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\PostMenu.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\ProfileMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\PublishMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\ReportMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\SaveMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\postmenu\ShareMenuAction.cpp">
+      <Filter>src\ui\postmenu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\ActivityLogScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\BoardScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\ChatListScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\ChatScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\CreatePostScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\EditProfileScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\ExploreScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\GroupScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\HomeScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\LoginScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\MainScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\NotificationsScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\PeopleListScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\PostDetailScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\PostListScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\ProfileScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\ReportsScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\SettingsScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\SignUpScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\SocietiesScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\SocietyScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\StoryViewerScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\StudyGroupsScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screens\TagFeedScreen.cpp">
+      <Filter>src\ui\screens</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\BubbleCanvas.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\Button.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\ChatRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\ChipGroup.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\CommentRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\EmptyState.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\FeedView.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\FilterEditor.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\GroupRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\HighlightRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\ImagePicker.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\Label.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\ListView.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\MessageBubble.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\NoticeBanner.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\NotificationRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\PostCard.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\PostGridRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\PostPreview.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\ProfileHeader.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\RecentSearchRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\RichText.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\StoryRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\TextField.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\Toggle.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\widgets\UserRow.cpp">
+      <Filter>src\ui\widgets</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="resources\images\app_icon.png">
+      <Filter>resources\images</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

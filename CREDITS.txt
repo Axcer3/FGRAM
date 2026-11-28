@@ -1,0 +1,29 @@
+FASTagram - asset credits
+=========================
+One line per asset: file, author or tool, licence.
+
+resources/images/app_icon.png    256 x 256 app mark (camera-lens ring around the letter F). Made by
+                                 the team with a short Python/Pillow drawing script. Team-owned.
+Window icon                      loaded from app_icon.png; Gfx::setWindowIcon draws a fallback in
+                                 code if the file is missing. Team-owned.
+Interface icons (20)             home, search, plus, bell, user, heart, comment, send, bookmark, back,
+                                 close, gear, dots, check, lock, pin, calendar, image, megaphone, users:
+                                 vector shapes drawn by our own code (src/ui/Gfx.cpp, Gfx::icon),
+                                 tinted at run time. Team-owned.
+Avatars                          coloured circles with initials drawn by our own code (Gfx::avatar).
+                                 Team-owned.
+Sample pictures "gen:0".."gen:23" generated at run time by our own code (src/ui/ImageCache.cpp):
+                                 gradients with circles and bars. No image files. Team-owned.
+Filters                          grayscale, brightness, contrast, blur, warm/cool - our own pixel
+                                 code (src/core/*Filter.cpp, Picture). Team-owned.
+Font                             raylib's built-in default font (zlib licence). An optional
+                                 resources/fonts/FASTagram.ttf is loaded if added; none is shipped.
+Sample data                      the accounts, posts and comments of a fresh install (alice, bilal,
+                                 sara, drahmed, acm_fast, admin, fast.buddy) are invented by the team
+                                 (src/services/SampleData.cpp). No pictures of real people are used.
+Imported pictures                files a person adds are copied into resources/images/posts and belong
+                                 to that person.
+
+Libraries
+raylib 5.0                       Ramon Santamaria and contributors, zlib/libpng licence - window,
+                                 drawing, input and image functions. No other library is used.
