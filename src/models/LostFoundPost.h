@@ -1,6 +1,7 @@
 #pragma once
 #include "models/Post.h"
 
+using namespace std;
 // "Lost" or "Found" item report (X4). It starts Open and the original poster can move it to
 // Claimed (the item has been returned / its owner found). The transition is one-way.
 enum class LostFoundStatus { Open, Claimed };
@@ -8,18 +9,18 @@ enum class LostFoundStatus { Open, Claimed };
 class LostFoundPost : public Post {
 public:
     LostFoundPost() = default;
-    LostFoundPost(int authorId, const std::string& description, const std::string& item,
-                  const std::string& location, bool lost)
+    LostFoundPost(int authorId, const string& description, const string& item,
+                  const string& location, bool lost)
         : Post(authorId, description), item_(item), location_(location), lost_(lost) {}
 
     PostKind kind() const override { return PostKind::LostFound; }
-    std::string kindName() const override;
-    std::string detailLine() const override { return item_ + " @ " + location_; }
-    std::unique_ptr<Post> clone() const override { return std::make_unique<LostFoundPost>(*this); }
+    string kindName() const override;
+    string detailLine() const override { return item_ + " @ " + location_; }
+    unique_ptr<Post> clone() const override { return make_unique<LostFoundPost>(*this); }
     int typeTag() const override;
 
-    const std::string& item() const { return item_; }
-    const std::string& location() const { return location_; }
+    const string& item() const { return item_; }
+    const string& location() const { return location_; }
     bool isLost() const { return lost_; }
     LostFoundStatus status() const { return status_; }
     bool isOpen() const { return status_ == LostFoundStatus::Open; }
@@ -33,8 +34,8 @@ protected:
     void readExtra(BinaryReader& in) override;
 
 private:
-    std::string item_;
-    std::string location_;
+    string item_;
+    string location_;
     bool lost_ = true;
     LostFoundStatus status_ = LostFoundStatus::Open;
 };

@@ -2,8 +2,9 @@
 
 #include <algorithm>
 
+using namespace std;
 bool Likeable::toggleLike(int userId) {
-    auto it = std::find(likes_.begin(), likes_.end(), userId);
+    auto it = find(likes_.begin(), likes_.end(), userId);
     if (it != likes_.end()) {
         likes_.erase(it);
         return false;
@@ -13,5 +14,5 @@ bool Likeable::toggleLike(int userId) {
 }
 
 bool Likeable::likedBy(int userId) const {
-    return std::find(likes_.begin(), likes_.end(), userId) != likes_.end();
+    return find(likes_.begin(), likes_.end(), userId) != likes_.end();
 }

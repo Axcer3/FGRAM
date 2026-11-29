@@ -2,9 +2,10 @@
 
 #include <algorithm>
 
-Group::Group(std::string name, int ownerId) : name_(std::move(name)), ownerId_(ownerId) {}
+using namespace std;
+Group::Group(string name, int ownerId) : name_(move(name)), ownerId_(ownerId) {}
 
-bool Group::contains(int id) const { return std::find(ids_.begin(), ids_.end(), id) != ids_.end(); }
+bool Group::contains(int id) const { return find(ids_.begin(), ids_.end(), id) != ids_.end(); }
 
 bool Group::addId(int id) {
     if (id <= 0 || contains(id)) return false;
@@ -13,7 +14,7 @@ bool Group::addId(int id) {
 }
 
 bool Group::removeId(int id) {
-    auto it = std::find(ids_.begin(), ids_.end(), id);
+    auto it = find(ids_.begin(), ids_.end(), id);
     if (it == ids_.end()) return false;
     ids_.erase(it);
     return true;

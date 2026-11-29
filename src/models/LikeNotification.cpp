@@ -2,14 +2,15 @@
 
 #include "core/TypeTag.h"
 
+using namespace std;
 LikeNotification::LikeNotification(int recipientId, int actorId, int postId)
     : Notification(recipientId, actorId), postId_(postId) {}
 
 int LikeNotification::typeTag() const { return TypeTag::LikeNotification; }
 
-std::string LikeNotification::text(const std::string& actorName) const { return actorName + " liked your post."; }
+string LikeNotification::text(const string& actorName) const { return actorName + " liked your post."; }
 
-std::string LikeNotification::tag() const { return "LIKE"; }
+string LikeNotification::tag() const { return "LIKE"; }
 
 void LikeNotification::open(NotificationOpener& opener) const { opener.openPost(postId_); }
 

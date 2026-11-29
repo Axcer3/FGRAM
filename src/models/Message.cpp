@@ -1,5 +1,6 @@
 #include "models/Message.h"
 
+using namespace std;
 Message::Message(int senderId, int receiverId)
     : senderId_(senderId), receiverId_(receiverId), sentAt_(Time::now()) {}
 
@@ -9,7 +10,7 @@ void Message::markDelivered() {
 
 void Message::markSeen() { status_ = MessageStatus::Seen; }
 
-std::string Message::statusLabel() const {
+string Message::statusLabel() const {
     switch (status_) {
         case MessageStatus::Sent: return "Sent";
         case MessageStatus::Delivered: return "Delivered";

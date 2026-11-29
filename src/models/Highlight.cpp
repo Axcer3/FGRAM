@@ -4,12 +4,13 @@
 
 #include "core/TypeTag.h"
 
-Highlight::Highlight(int authorId, const std::string& title) : StoryItem(authorId), title_(title) {}
+using namespace std;
+Highlight::Highlight(int authorId, const string& title) : StoryItem(authorId), title_(title) {}
 
 int Highlight::typeTag() const { return TypeTag::Highlight; }
 
 bool Highlight::holds(int storyId) const {
-    return std::find(storyIds_.begin(), storyIds_.end(), storyId) != storyIds_.end();
+    return find(storyIds_.begin(), storyIds_.end(), storyId) != storyIds_.end();
 }
 
 bool Highlight::add(int storyId) {
@@ -19,7 +20,7 @@ bool Highlight::add(int storyId) {
 }
 
 bool Highlight::remove(int storyId) {
-    auto it = std::find(storyIds_.begin(), storyIds_.end(), storyId);
+    auto it = find(storyIds_.begin(), storyIds_.end(), storyId);
     if (it == storyIds_.end()) return false;
     storyIds_.erase(it);
     return true;

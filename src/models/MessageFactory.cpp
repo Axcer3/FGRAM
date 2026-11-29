@@ -6,12 +6,13 @@
 #include "models/StoryReplyMessage.h"
 #include "models/TextMessage.h"
 
-std::unique_ptr<Message> MessageFactory::make(int tag) {
+using namespace std;
+unique_ptr<Message> MessageFactory::make(int tag) {
     switch (tag) {
-        case TypeTag::TextMessage: return std::make_unique<TextMessage>();
-        case TypeTag::ShareMessage: return std::make_unique<ShareMessage>();
-        case TypeTag::PhotoMessage: return std::make_unique<PhotoMessage>();
-        case TypeTag::StoryReplyMessage: return std::make_unique<StoryReplyMessage>();
+        case TypeTag::TextMessage: return make_unique<TextMessage>();
+        case TypeTag::ShareMessage: return make_unique<ShareMessage>();
+        case TypeTag::PhotoMessage: return make_unique<PhotoMessage>();
+        case TypeTag::StoryReplyMessage: return make_unique<StoryReplyMessage>();
     }
     return nullptr;
 }

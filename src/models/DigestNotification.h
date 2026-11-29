@@ -3,14 +3,15 @@
 
 #include "models/Notification.h"
 
+using namespace std;
 // X9: one summary sent when quiet hours end ("While you were away: 3 likes, 1 comment").
 class DigestNotification : public Notification {
 public:
     DigestNotification() = default;
-    DigestNotification(int recipientId, const std::string& summary);
+    DigestNotification(int recipientId, const string& summary);
 
-    std::string text(const std::string& actorName) const override;
-    std::string tag() const override { return "DIGEST"; }
+    string text(const string& actorName) const override;
+    string tag() const override { return "DIGEST"; }
     void open(NotificationOpener& opener) const override;
     int typeTag() const override;
 
@@ -19,5 +20,5 @@ protected:
     void readExtra(BinaryReader& in) override;
 
 private:
-    std::string summary_;
+    string summary_;
 };

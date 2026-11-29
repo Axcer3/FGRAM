@@ -2,10 +2,11 @@
 
 #include "core/TypeTag.h"
 
+using namespace std;
 int LostFoundPost::typeTag() const { return TypeTag::LostFoundPost; }
 
-std::string LostFoundPost::kindName() const {
-    std::string base = lost_ ? "LOST" : "FOUND";
+string LostFoundPost::kindName() const {
+    string base = lost_ ? "LOST" : "FOUND";
     return isClaimed() ? base + " (claimed)" : base;
 }
 

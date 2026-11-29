@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 
+using namespace std;
 enum class RoleType { Member, Moderator, Owner };   // ordered by rank
 
 // What a person may do in a study group depends on the role they hold. Each role is a class
@@ -10,7 +11,7 @@ class GroupRole {
 public:
     virtual ~GroupRole() = default;
     virtual RoleType type() const = 0;
-    virtual std::string name() const = 0;
+    virtual string name() const = 0;
     virtual bool canPost() const { return true; }
     virtual bool canDeleteMessages() const { return false; }
     virtual bool canPromote() const { return false; }          // make a Member a Moderator (and back)

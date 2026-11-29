@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "models/Entity.h"
-
+using namespace std;
 class StudyGroup;
 class SocietyMembers;
 class SavedCollection;
@@ -16,15 +16,15 @@ class SavedCollection;
 class Group : public Entity {
 public:
     Group() = default;
-    Group(std::string name, int ownerId);
+    Group(string name, int ownerId);
 
-    virtual std::string kindName() const = 0;
+    virtual string kindName() const = 0;
 
-    const std::string& name() const { return name_; }
+    const string& name() const { return name_; }
     int ownerId() const { return ownerId_; }
-    const std::vector<int>& ids() const { return ids_; }
+    const vector<int>& ids() const { return ids_; }
     bool contains(int id) const;
-    std::size_t size() const { return ids_.size(); }
+    size_t size() const { return ids_.size(); }
 
     // The manager reaches the concrete kind through these instead of a cast; each derived
     // class answers for itself and the others answer nullptr.
@@ -38,12 +38,12 @@ public:
 protected:
     bool addId(int id);       // false if already present or not a valid Id
     bool removeId(int id);    // false if not present
-    void setName(const std::string& n) { name_ = n; }
+    void setName(const string& n) { name_ = n; }
     virtual void writeExtra(BinaryWriter&) const {}
     virtual void readExtra(BinaryReader&) {}
 
 private:
-    std::string name_;
+    string name_;
     int ownerId_ = 0;
-    std::vector<int> ids_;
+    vector<int> ids_;
 };
