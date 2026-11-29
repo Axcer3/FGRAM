@@ -5,24 +5,25 @@
 
 #include "ui/widgets/Widget.h"
 
+using namespace std;
 // Row(s) of selectable chips; wraps onto more lines when the width runs out.
 // Used for tabs, sort order, post types, filters and time choices.
 class ChipGroup : public Widget {
 public:
-    ChipGroup(std::vector<std::string> items, int selected, std::function<void(int)> onChange);
+    ChipGroup(vector<string> items, int selected, function<void(int)> onChange);
 
     int selected() const { return selected_; }
     void select(int i) { selected_ = i; }
-    void setItems(std::vector<std::string> items) { items_ = std::move(items); }
+    void setItems(vector<string> items) { items_ = move(items); }
 
     float preferredHeight(float width) const override;
     void update(InputState& input) override;
     void draw() const override;
 
 private:
-    std::vector<Rect> layout(float originX, float originY, float width, float& totalHeight) const;
+    vector<Rect> layout(float originX, float originY, float width, float& totalHeight) const;
 
-    std::vector<std::string> items_;
+    vector<string> items_;
     int selected_;
-    std::function<void(int)> onChange_;
+    function<void(int)> onChange_;
 };
