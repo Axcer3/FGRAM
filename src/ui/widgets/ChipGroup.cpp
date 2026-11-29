@@ -65,4 +65,4 @@ void ChipGroup::draw() const
         Gfx::fillRound(rects[i], kChipH / 2, on ? t.accent() : t.surfaceAlt());
         Gfx::textIn(rects[i], items_[i], Style::kFontSmall + 1, on ? t.accentText() : t.text(), Align::Center, on);
     }
-}   
+}
