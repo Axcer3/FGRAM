@@ -2,8 +2,10 @@
 
 bool CrowdFavouriteBadge::earned(const BadgeStats& s) const { return s.likesReceived >= 25; }
 
-std::string CrowdFavouriteBadge::name(const BadgeStats&) const { return "Crowd Favourite"; }
+using namespace std;
 
-std::string CrowdFavouriteBadge::description() const { return "Collect 25 likes on your posts."; }
+string CrowdFavouriteBadge::name(const BadgeStats&) const { return "Crowd Favourite"; }
 
-std::unique_ptr<Badge> CrowdFavouriteBadge::clone() const { return std::make_unique<CrowdFavouriteBadge>(*this); }
+string CrowdFavouriteBadge::description() const { return "Collect 25 likes on your posts."; }
+
+unique_ptr<Badge> CrowdFavouriteBadge::clone() const { return make_unique<CrowdFavouriteBadge>(*this); }

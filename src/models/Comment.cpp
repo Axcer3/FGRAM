@@ -4,14 +4,14 @@
 
 #include "core/TextUtil.h"
 #include "core/TypeTag.h"
-
-Comment::Comment(int postId, int authorId, int parentId, const std::string& text)
+using namespace std;
+Comment::Comment(int postId, int authorId, int parentId, const string& text)
     : postId_(postId), authorId_(authorId), parentId_(parentId), text_(text), createdAt_(Time::now()) {}
 
 int Comment::typeTag() const { return TypeTag::Comment; }
 
-bool Comment::setText(const std::string& t) {
-    std::string s = TextUtil::trim(t);
+bool Comment::setText(const string& t) {
+    string s = TextUtil::trim(t);
     if (s.empty() || s.size() > kMaxLength) return false;
     text_ = s;
     return true;

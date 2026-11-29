@@ -5,16 +5,17 @@
 #include "core/TextUtil.h"
 #include "core/TypeTag.h"
 
-BotAccount::BotAccount(const std::string& username, const std::string& displayName) : Account(username, displayName) {}
+using namespace std;
+BotAccount::BotAccount(const string& username, const string& displayName) : Account(username, displayName) {}
 
 int BotAccount::typeTag() const { return TypeTag::BotAccount; }
 
 // The bot's own way of behaving: keyword-driven practice prompts. The chat manager delivers the
 // reply a moment later, exactly like a message from any other account.
-std::string BotAccount::autoReply(const std::string& userText) {
-    std::string t = TextUtil::lower(userText);
-    auto has = [&](const char* word) { return t.find(word) != std::string::npos; };
-    static const std::vector<std::string> prompts = {
+string BotAccount::autoReply(const string& userText) {
+    string t = TextUtil::lower(userText);
+    auto has = [&](const char* word) { return t.find(word) != string::npos; };
+    static const vector<string> prompts = {
         "Nice! Tell me a bit more. What part of that did you enjoy most?",
         "Let's practise: how would you explain your final-year project in two sentences?",
         "Interview question: describe a time you solved a hard bug. What did you try first?",
@@ -36,5 +37,5 @@ std::string BotAccount::autoReply(const std::string& userText) {
         return "Bye for now! Come back whenever you want to practise.";
     if (has("?"))
         return "Good question! What do you think the answer is? Try explaining it in your own words.";
-    return prompts[static_cast<std::size_t>(turn_) % prompts.size()];
+    return prompts[static_cast<size_t>(turn_) % prompts.size()];
 }

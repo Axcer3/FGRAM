@@ -2,35 +2,35 @@
 #include <algorithm>
 
 #include "models/Post.h"
-
+using namespace std;
 // Up to five swipeable pictures (P3). The post owns its image list and pages through it with operator[].
 class CarouselPost : public Post {
 public:
-    static constexpr std::size_t kMaxImages = 5;
-    static std::string check(const std::vector<std::string>& images);   // 2 to 5 pictures
+    static constexpr size_t kMaxImages = 5;
+    static string check(const vector<string>& images);   // 2 to 5 pictures
 
     CarouselPost() = default;
-    CarouselPost(int authorId, const std::string& caption, const std::vector<std::string>& images)
-        : Post(authorId, caption), images_(images.begin(), images.begin() + static_cast<long>(std::min(images.size(), kMaxImages))) {}
+    CarouselPost(int authorId, const string& caption, const vector<string>& images)
+        : Post(authorId, caption), images_(images.begin(), images.begin() + static_cast<long>(min(images.size(), kMaxImages))) {}
 
     PostKind kind() const override { return PostKind::Carousel; }
-    std::string kindName() const override { return "Carousel"; }
-    std::vector<std::string> images() const override { return images_; }
-    std::size_t imageCount() const override { return count(); }
-    std::string imageAt(std::size_t i) const override { return (*this)[i]; }
-    std::string detailLine() const override { return std::to_string(images_.size()) + " photos"; }
-    std::unique_ptr<Post> clone() const override { return std::make_unique<CarouselPost>(*this); }
+    string kindName() const override { return "Carousel"; }
+    vector<string> images() const override { return images_; }
+    size_t imageCount() const override { return count(); }
+    string imageAt(size_t i) const override { return (*this)[i]; }
+    string detailLine() const override { return to_string(images_.size()) + " photos"; }
+    unique_ptr<Post> clone() const override { return make_unique<CarouselPost>(*this); }
     int typeTag() const override;
 
-    bool addImage(const std::string& path);  // false once the limit is reached
+    bool addImage(const string& path);  // false once the limit is reached
 
-    std::size_t count() const { return images_.size(); }
-    const std::string& operator[](std::size_t i) const { return images_.at(i); }  // throws std::out_of_range
+    size_t count() const { return images_.size(); }
+    const string& operator[](size_t i) const { return images_.at(i); }  // throws out_of_range
 
 protected:
     void writeExtra(BinaryWriter& out) const override;
     void readExtra(BinaryReader& in) override;
 
 private:
-    std::vector<std::string> images_;
+    vector<string> images_;
 };

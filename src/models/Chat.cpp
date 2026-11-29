@@ -5,7 +5,7 @@
 
 #include "core/TypeTag.h"
 #include "models/MessageFactory.h"
-
+using namespace std;
 Chat::Chat(int personA, int personB) : a_(personA), b_(personB) {}
 
 Chat::Chat(const Chat& other) : Entity(other), a_(other.a_), b_(other.b_) {
@@ -15,9 +15,9 @@ Chat::Chat(const Chat& other) : Entity(other), a_(other.a_), b_(other.b_) {
 Chat& Chat::operator=(const Chat& other) {
     if (this == &other) return *this;
     Chat copy(other);   // copy, then swap: the old messages are released by copy's destructor
-    std::swap(a_, copy.a_);
-    std::swap(b_, copy.b_);
-    std::swap(messages_, copy.messages_);
+    swap(a_, copy.a_);
+    swap(b_, copy.b_);
+    swap(messages_, copy.messages_);
     setId(other.id());
     return *this;
 }
@@ -26,22 +26,22 @@ int Chat::typeTag() const { return TypeTag::Chat; }
 
 bool Chat::between(int a, int b) const { return (a_ == a && b_ == b) || (a_ == b && b_ == a); }
 
-Message* Chat::add(std::unique_ptr<Message> m) {
+Message* Chat::add(unique_ptr<Message> m) {
     if (!m) return nullptr;
     if (m->id() == 0) m->setId(Message::takeId());
     else Message::noteId(m->id());
     int id = m->id();
-    messages_.push_back(std::move(m));
-    std::stable_sort(messages_.begin(), messages_.end(), [](const auto& x, const auto& y) {
+    messages_.push_back(move(m));
+    stable_sort(messages_.begin(), messages_.end(), [](const auto& x, const auto& y) {
         return x->sentAt() != y->sentAt() ? x->sentAt() < y->sentAt() : x->id() < y->id();
     });
     return find(id);
 }
 
-std::unique_ptr<Message> Chat::take(int messageId) {
+unique_ptr<Message> Chat::take(int messageId) {
     for (auto it = messages_.begin(); it != messages_.end(); ++it)
         if ((*it)->id() == messageId) {
-            std::unique_ptr<Message> out = std::move(*it);
+            unique_ptr<Message> out = move(*it);
             messages_.erase(it);
             return out;
         }
@@ -54,15 +54,15 @@ Message* Chat::find(int messageId) const {
     return nullptr;
 }
 
-std::vector<Message*> Chat::messages() const {
-    std::vector<Message*> out;
+vector<Message*> Chat::messages() const {
+    vector<Message*> out;
     for (const auto& m : messages_) out.push_back(m.get());
     return out;
 }
 
-int Chat::removeIf(const std::function<bool(const Message&)>& pred) {
+int Chat::removeIf(const function<bool(const Message&)>& pred) {
     auto before = messages_.size();
-    messages_.erase(std::remove_if(messages_.begin(), messages_.end(), [&](const auto& m) { return pred(*m); }),
+    messages_.erase(remove_if(messages_.begin(), messages_.end(), [&](const auto& m) { return pred(*m); }),
                     messages_.end());
     return static_cast<int>(before - messages_.size());
 }
@@ -78,7 +78,7 @@ int Chat::unreadFor(int userId) const {
     return n;
 }
 
-std::string Chat::summaryLine(int viewerId) const {
+string Chat::summaryLine(int viewerId) const {
     const Message* m = last();
     if (!m) return "";
     return (m->senderId() == viewerId ? "You: " : "") + m->summary();
@@ -105,7 +105,7 @@ bool Chat::sentBy(int accountId) const {
 void Chat::write(BinaryWriter& out) const {
     out.writeInt(a_).writeInt(b_).writeInt(static_cast<int>(messages_.size()));
     for (const auto& m : messages_) {
-        std::ostringstream ps(std::ios::binary);
+        ostringstream ps(ios::binary);
         BinaryWriter pw(ps);
         pw.writeInt(m->id());
         m->write(pw);
@@ -120,16 +120,16 @@ void Chat::read(BinaryReader& in) {
     messages_.clear();
     for (int i = 0; i < count && in.good(); ++i) {
         int tag = in.readInt();
-        std::string payload = in.readString();
-        std::unique_ptr<Message> m = MessageFactory::make(tag);
+        string payload = in.readString();
+        unique_ptr<Message> m = MessageFactory::make(tag);
         if (!m) continue;
-        std::istringstream ps(payload, std::ios::binary);
+        istringstream ps(payload, ios::binary);
         BinaryReader pr(ps);
         int id = pr.readInt();
         m->setId(id);
         m->read(pr);
         if (!pr.good()) continue;
         Message::noteId(id);
-        messages_.push_back(std::move(m));
+        messages_.push_back(move(m));
     }
 }

@@ -4,11 +4,12 @@
 #include <vector>
 #include "models/Badge.h"
 
+using namespace std;
 class CrowdFavouriteBadge : public Badge {
 public:
     bool earned(const BadgeStats& s) const override;
-    std::string name(const BadgeStats&) const override;
-    std::string description() const override;
-    std::unique_ptr<Badge> clone() const override;
+    string name(const BadgeStats&) const override;
+    string description() const override;
+    unique_ptr<Badge> clone() const override;
 };
     

@@ -1,10 +1,10 @@
 #include "models/CarouselPost.h"
 
 #include "core/TypeTag.h"
-
+using namespace std;
 int CarouselPost::typeTag() const { return TypeTag::CarouselPost; }
 
-bool CarouselPost::addImage(const std::string& path) {
+bool CarouselPost::addImage(const string& path) {
     if (images_.size() >= kMaxImages) return false;
     images_.push_back(path);
     return true;
@@ -17,7 +17,7 @@ void CarouselPost::readExtra(BinaryReader& in) {
     if (images_.size() > kMaxImages) images_.resize(kMaxImages);   // never more than five, even from a damaged file
 }
 
-std::string CarouselPost::check(const std::vector<std::string>& images) {
+string CarouselPost::check(const vector<string>& images) {
     if (images.size() < 2) return "A carousel needs at least 2 pictures.";
     if (images.size() > kMaxImages) return "A carousel holds at most 5 pictures.";
     return "";
