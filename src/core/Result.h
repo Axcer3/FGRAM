@@ -6,6 +6,7 @@
 // Services return a Result instead of throwing, so screens can show the message.
 class Result {
 public:
+    Result() = default;
     static Result success(std::string msg = "") { return Result(true, std::move(msg)); }
     static Result failure(std::string msg) { return Result(false, std::move(msg)); }
 

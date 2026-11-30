@@ -19,7 +19,7 @@ GroupRow::GroupRow(AppContext &ctx, int groupId)
 
 void GroupRow::update(InputState &in)
 {
-    button_.setBounds(Rect{bounds_.right() - Style::kPad - 76, bounds_.cy() - 17, 76, 34});
+    button_.setBounds(Rect{bounds_.right() - Style::kPad   - 76, bounds_.cy() - 17, 76, 34});
     button_.update(in);
     if (in.clickIn(bounds_))
         ScreenFactory::openGroup(ctx_, groupId_);
