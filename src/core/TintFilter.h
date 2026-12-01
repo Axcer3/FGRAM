@@ -5,7 +5,6 @@
 #include "core/Picture.h"
 #include "core/Filter.h"
 
-// Warm / cool colour casts (kept from the old presets). Warm uses positive strength, cool negative.
 class TintFilter : public Filter {
 public:
     explicit TintFilter(int strength = 50);

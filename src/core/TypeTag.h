@@ -1,6 +1,5 @@
 #pragma once
-// Type tags written in front of every binary record so that a file holding
-// objects of different concrete classes can be read back polymorphically.
+
 namespace TypeTag {
 enum : int {
     StudentAccount = 10,
