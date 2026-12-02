@@ -13,8 +13,7 @@ Result DeletePostAction::run(Services& s) {
     comments_ = s.comments().extractForPost(postId_);
     s.notifications().removeForPost(postId_);
     if (author != actorId())
-        s.events().publish(Event::moderation(actorId(), "removed post #" + std::to_string(postId_) + " by " +
-                                                            s.users().handleOf(author), postId_));
+        s.events().publish(Event::moderation(actorId(), "removed post #" + std::to_string(postId_) + " by " + s.users().handleOf(author), postId_));
     s.events().activity(actorId(), "deleted post #" + std::to_string(postId_));
     s.posts().save();
     s.comments().save();
