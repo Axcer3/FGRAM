@@ -1,6 +1,5 @@
 #include "services/Services.h"
 
-#include <algorithm>
 #include <filesystem>
 
 #include "core/TextUtil.h"
@@ -143,13 +142,28 @@ void Services::tick() {
 bool Services::imageInUse(const std::string& path) const {
     for (const auto& p : postRepo_.items()) {
         auto imgs = p->images();
-        if (std::find(imgs.begin(), imgs.end(), path) != imgs.end()) return true;
+
+        for (const auto& img : imgs) {
+            if (img == path) {
+                return true;
+            }
+        }
     }
-    for (const auto& st : storyRepo_.items())
-        if (st->usesImage(path)) return true;
-    for (const auto& c : chatRepo_.items())
-        for (Message* m : c->messages())
-            if (m->usesImage(path)) return true;
+
+    for (const auto& st : storyRepo_.items()) {
+        if (st->usesImage(path)) {
+            return true;
+        }
+    }
+
+    for (const auto& c : chatRepo_.items()) {
+        for (Message* m : c->messages()) {
+            if (m->usesImage(path)) {
+                return true;
+            }
+        }
+    }
+
     return false;
 }
 
