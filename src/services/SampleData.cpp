@@ -3,7 +3,8 @@
 #include "services/PostDraft.h"
 #include "services/Services.h"
 
-void SampleData::seed(Services& s) {
+void SampleData::seed(Services &s)
+{
     const std::string pw = "password1";
     s.users().signUp("Student", "alice", "Alice Khan", pw, "k22-4001");
     s.users().signUp("Student", "bilal", "Bilal Ahmed", pw, "i23-0123");
@@ -11,12 +12,13 @@ void SampleData::seed(Services& s) {
     s.users().signUp("Faculty", "drahmed", "Dr. Ahmed Raza", pw, "Computer Science");
     s.users().signUp("Society", "acm_fast", "ACM FAST", pw, "Technology");
 
-    Account* alice = s.users().byUsername("alice");
-    Account* bilal = s.users().byUsername("bilal");
-    Account* sara = s.users().byUsername("sara");
-    Account* ahmed = s.users().byUsername("drahmed");
-    Account* acm = s.users().byUsername("acm_fast");
-    if (!alice || !bilal || !sara || !ahmed || !acm) return;
+    Account *alice = s.users().byUsername("alice");
+    Account *bilal = s.users().byUsername("bilal");
+    Account *sara = s.users().byUsername("sara");
+    Account *ahmed = s.users().byUsername("drahmed");
+    Account *acm = s.users().byUsername("acm_fast");
+    if (!alice || !bilal || !sara || !ahmed || !acm)
+        return;
     alice->setBio("BS(CS) - coffee, code and campus sunsets.");
     bilal->setBio("Photography society member. #fastnuces");
     sara->setBio("Private account - request to follow.");
@@ -28,19 +30,22 @@ void SampleData::seed(Services& s) {
     s.follows().follow(alice->id(), acm->id());
     s.follows().follow(bilal->id(), alice->id());
     s.follows().follow(bilal->id(), acm->id());
-    s.follows().follow(alice->id(), sara->id());   // sara is private: this becomes a request
+    s.follows().follow(alice->id(), sara->id());
     s.follows().accept(sara->id(), alice->id());
     s.follows().follow(sara->id(), alice->id());
 
     // Sample posts go through PostFactory like every other post (C1).
     Time now = Time::now();
-    auto make = [&](PostDraft d, long long minutesAgo) {
-        Post* p = nullptr;
+    auto make = [&](PostDraft d, long long minutesAgo)
+    {
+        Post *p = nullptr;
         s.posts().create(d, &p);
-        if (p) p->setCreatedAt(now.plusMinutes(-minutesAgo));
+        if (p)
+            p->setCreatedAt(now.plusMinutes(-minutesAgo));
         return p;
     };
-    auto draft = [](const std::string& kind, int author, const std::string& caption) {
+    auto draft = [](const std::string &kind, int author, const std::string &caption)
+    {
         PostDraft d;
         d.kind = kind;
         d.authorId = author;
@@ -49,13 +54,13 @@ void SampleData::seed(Services& s) {
     };
     PostDraft d = draft("Photo", bilal->id(), "Sunset over the cricket ground #fastnuces #sunset");
     d.images = {"gen:3"};
-    Post* sunset = make(d, 180);
+    Post *sunset = make(d, 180);
     d = draft("Carousel", bilal->id(), "Orientation week highlights #fastnuces");
     d.images = {"gen:5", "gen:8", "gen:11"};
     make(d, 600);
     d = draft("Poll", alice->id(), "Best place to study on campus? #fastnuces");
     d.options = {"Library", "Cafeteria", "CS lawn", "Lab"};
-    Post* poll = make(d, 90);
+    Post *poll = make(d, 90);
     d = draft("Text", alice->id(), "Finished my OOP semester project. FASTagram, here we come! #oop #cpp");
     d.textSeed = 4;
     make(d, 40);
@@ -75,12 +80,14 @@ void SampleData::seed(Services& s) {
     d.images = {"gen:14"};
     make(d, 1500);
 
-    if (sunset) {
+    if (sunset)
+    {
         s.posts().toggleLike(sunset->id(), alice->id());
         s.posts().toggleLike(sunset->id(), sara->id());
         s.comments().add(sunset->id(), alice->id(), 0, "This is stunning! Which lens?");
     }
-    if (poll) {
+    if (poll)
+    {
         s.posts().vote(poll->id(), bilal->id(), 0);
         s.posts().vote(poll->id(), alice->id(), 2);
         s.comments().add(poll->id(), bilal->id(), 0, "Library, obviously. #quiet");
@@ -89,11 +96,12 @@ void SampleData::seed(Services& s) {
     s.stories().add(acm->id(), "gen:22", "Hackathon registrations open!");
     s.messages().sendText(bilal->id(), alice->id(), "Hey! Did you finish the OOP assignment?");
     s.groups().create("DSA Revision", "CS2001", alice->id());
-    for (StudyGroup* g : s.groups().forUser(alice->id())) {
+    for (StudyGroup *g : s.groups().forUser(alice->id()))
+    {
         s.groups().join(g->id(), bilal->id());
         s.groups().post(g->id(), alice->id(), "Meeting tomorrow 3pm in the library. Bring your notes.");
     }
-    s.groups().joinSociety(acm->id(), bilal->id());   // the first member is president
+    s.groups().joinSociety(acm->id(), bilal->id()); 
     s.groups().joinSociety(acm->id(), alice->id());
     s.groups().setCommittee(acm->id(), bilal->id(), alice->id(), true);
     s.saveAll();

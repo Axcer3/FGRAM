@@ -1,7 +1,5 @@
 #include "services/NotificationManager.h"
 
-#include <algorithm>
-
 #include "models/CommentNotification.h"
 #include "models/DigestNotification.h"
 #include "models/FollowAcceptedNotification.h"
@@ -14,8 +12,10 @@
 #include "models/StoryReplyNotification.h"
 #include "services/Services.h"
 
+using namespace std;
+
 void NotificationManager::save() {
-    s_.notificationRepo().markChanged();   // the file layer writes it now and again on exit
+    s_.notificationRepo().markChanged();
     s_.saveChanged();
 }
 
@@ -24,62 +24,94 @@ void NotificationManager::changed(int userId) {
     s_.events().publish(Event::signal(EventType::NotificationsChanged, userId));
 }
 
-// The one place that decides which kind of notification an event becomes.
 void NotificationManager::onEvent(const Event& e) {
     int to = e.recipientId, by = e.userId, id = e.targetId;
     switch (e.type) {
-        case EventType::Liked: push(std::make_unique<LikeNotification>(to, by, id)); break;
+        case EventType::Liked:
+            push(make_unique<LikeNotification>(to, by, id));
+            break;
         case EventType::Unliked:
             s_.notificationRepo().removeIf([&](const Notification& n) {
                 return n.actorId() == by && n.postId() == id && n.tag() == "LIKE";
             });
             changed(0);
             break;
-        case EventType::Commented: push(std::make_unique<CommentNotification>(to, by, id, e.detail, e.flag)); break;
-        case EventType::Followed: push(std::make_unique<FollowNotification>(to, by, e.flag)); break;
-        case EventType::FollowAccepted: push(std::make_unique<FollowAcceptedNotification>(to, by)); break;
-        case EventType::Mentioned: push(std::make_unique<MentionNotification>(to, by, id)); break;
-        case EventType::Messaged: push(std::make_unique<MessageNotification>(to, by, e.flag)); break;
-        case EventType::Shared: push(std::make_unique<ShareNotification>(to, by, id)); break;
-        case EventType::StoryReplied: push(std::make_unique<StoryReplyNotification>(to, by, id)); break;
-        case EventType::NoticePublished: {   // one notification for every account (X2)
-            std::vector<int> everyone;
-            for (const auto& a : s_.accounts().items())
-                if (!a->isBot()) everyone.push_back(a->id());
-            for (int r : everyone) push(std::make_unique<NoticeNotification>(r, by, id, e.detail));
+        case EventType::Commented:
+            push(make_unique<CommentNotification>(to, by, id, e.detail, e.flag));
+            break;
+        case EventType::Followed:
+            push(make_unique<FollowNotification>(to, by, e.flag));
+            break;
+        case EventType::FollowAccepted:
+            push(make_unique<FollowAcceptedNotification>(to, by));
+            break;
+        case EventType::Mentioned:
+            push(make_unique<MentionNotification>(to, by, id));
+            break;
+        case EventType::Messaged:
+            push(make_unique<MessageNotification>(to, by, e.flag));
+            break;
+        case EventType::Shared:
+            push(make_unique<ShareNotification>(to, by, id));
+            break;
+        case EventType::StoryReplied:
+            push(make_unique<StoryReplyNotification>(to, by, id));
+            break;
+        case EventType::NoticePublished: {
+            vector<int> everyone;
+            for (const auto& a : s_.accounts().items()) {
+                if (!a->isBot()) {
+                    everyone.push_back(a->id());
+                }
+            }
+            for (int r : everyone) {
+                push(make_unique<NoticeNotification>(r, by, id, e.detail));
+            }
             break;
         }
-        default: break;
+        default:
+            break;
     }
 }
 
-void NotificationManager::push(std::unique_ptr<Notification> n) {
+void NotificationManager::push(unique_ptr<Notification> n) {
     if (!n) return;
-    if (n->recipientId() == n->actorId()) return;   // nobody is notified about themselves
+    if (n->recipientId() == n->actorId()) return;
     Account* recipient = s_.users().byId(n->recipientId());
     if (!recipient || recipient->isBot()) return;
-    if (!s_.users().visibleTo(n->actorId(), n->recipientId())) return;   // blocked people never reach each other
-    for (const auto& e : s_.notificationRepo().items())
+    if (!s_.users().visibleTo(n->actorId(), n->recipientId())) return;
+    for (const auto& e : s_.notificationRepo().items()) {
         if (n->sameAs(*e)) return;
+    }
     int to = n->recipientId();
-    s_.notificationRepo().add(std::move(n));
+    s_.notificationRepo().add(move(n));
     changed(to);
 }
 
-std::vector<Notification*> NotificationManager::forUser(int userId) const {
-    std::vector<Notification*> out;
-    for (const auto& n : s_.notificationRepo().items())
-        if (n->recipientId() == userId && s_.users().visibleTo(n->actorId(), userId)) out.push_back(n.get());
-    std::sort(out.begin(), out.end(), [](const Notification* a, const Notification* b) {
-        return a->createdAt() != b->createdAt() ? a->createdAt() > b->createdAt() : a->id() > b->id();
-    });
+vector<Notification*> NotificationManager::forUser(int userId) const {
+    vector<Notification*> out;
+    for (const auto& n : s_.notificationRepo().items()) {
+        if (n->recipientId() == userId && s_.users().visibleTo(n->actorId(), userId)) {
+            out.push_back(n.get());
+        }
+    }
+    // bubble sort: newest first, tie-break by id descending
+    for (size_t i = 0; i < out.size(); ++i) {
+        for (size_t j = i + 1; j < out.size(); ++j) {
+            if (out[j]->createdAt() > out[i]->createdAt() ||
+                (out[j]->createdAt() == out[i]->createdAt() && out[j]->id() > out[i]->id())) {
+                swap(out[i], out[j]);
+            }
+        }
+    }
     return out;
 }
 
 int NotificationManager::unreadCount(int userId) const {
     int n = 0;
-    for (Notification* x : forUser(userId))
+    for (Notification* x : forUser(userId)) {
         if (!x->read()) ++n;
+    }
     return n;
 }
 
@@ -92,8 +124,11 @@ void NotificationManager::markRead(int notificationId) {
 }
 
 void NotificationManager::markAllRead(int userId) {
-    for (const auto& n : s_.notificationRepo().items())
-        if (n->recipientId() == userId) n->markRead();
+    for (const auto& n : s_.notificationRepo().items()) {
+        if (n->recipientId() == userId) {
+            n->markRead();
+        }
+    }
     s_.events().activity(userId, "marked all notifications as read");
     changed(userId);
 }
@@ -104,13 +139,13 @@ void NotificationManager::clear(int userId) {
     changed(userId);
 }
 
-void NotificationManager::addDigest(int userId, const std::string& summary) {
+void NotificationManager::addDigest(int userId, const string& summary) {
     if (!s_.users().byId(userId)) return;
-    s_.notificationRepo().add(std::make_unique<DigestNotification>(userId, summary));
+    s_.notificationRepo().add(make_unique<DigestNotification>(userId, summary));
     changed(userId);
 }
 
-std::string NotificationManager::describe(const Notification& n) const {
+string NotificationManager::describe(const Notification& n) const {
     return n.text(s_.users().nameOf(n.actorId()));
 }
 
@@ -137,4 +172,4 @@ void NotificationManager::removeAllFor(int userId) {
     s_.notificationRepo().removeIf(
         [&](const Notification& n) { return n.recipientId() == userId || n.actorId() == userId; });
     changed(0);
-}
+}   
