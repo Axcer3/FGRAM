@@ -8,11 +8,7 @@ class StudyGroup;
 class SocietyMembers;
 class SavedCollection;
 
-// Abstract record of groups.dat: a named set of Ids that belongs to one owner. The group
-// holds Ids, never copies of accounts or posts (aggregation). Three kinds share the file:
-//   StudyGroup      (X6) - member Ids of a private study group, with roles and a board;
-//   SocietyMembers  (X5) - member Ids of one Society account, with committee roles;
-//   SavedCollection (P8) - post Ids a person bookmarked under a collection name.
+
 class Group : public Entity {
 public:
     Group() = default;
