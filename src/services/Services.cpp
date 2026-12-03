@@ -7,7 +7,7 @@
 
 namespace fs = std::filesystem;
 
-Services::Services(const std::string& dataDir, const std::string& imagesDir)
+Services::Services(const std::string &dataDir, const std::string &imagesDir)
     : files_(dataDir),
       images_(imagesDir.empty() ? dataDir + "/images" : imagesDir),
       accounts_(dataDir + "/users.dat", &ModelFactory::makeAccount),
@@ -42,17 +42,19 @@ Services::Services(const std::string& dataDir, const std::string& imagesDir)
       history_(*this),
       usage_(bus_),
       settings_(*this),
-      digest_(*this) {
+      digest_(*this)
+{
     // Order matters: posts first (their comments, likes and pictures go with them), follows last.
     owners_ = {&posts_, &comments_, &stories_, &messages_, &notifications_, &groups_, &follows_};
     bus_.subscribe(&activityListener_);
     bus_.subscribe(&moderationListener_);
     bus_.subscribe(&counter_);
-    bus_.subscribe(&notifications_);   // notifications listen to interaction events
+    bus_.subscribe(&notifications_); // notifications listen to interaction events
     bus_.subscribe(&digest_);
 }
 
-Services::~Services() {
+Services::~Services()
+{
     bus_.unsubscribe(&activityListener_);
     bus_.unsubscribe(&moderationListener_);
     bus_.unsubscribe(&counter_);
@@ -60,7 +62,8 @@ Services::~Services() {
     bus_.unsubscribe(&digest_);
 }
 
-void Services::loadAll() {
+void Services::loadAll()
+{
     history_.commitAll();
     accounts_.load();
     postRepo_.load();
@@ -73,7 +76,8 @@ void Services::loadAll() {
     config_.load();
 }
 
-void Services::saveAll() {
+void Services::saveAll()
+{
     accounts_.save();
     postRepo_.save();
     commentRepo_.save();
@@ -87,11 +91,13 @@ void Services::saveAll() {
     index_.rebuildTags(postRepo_, Time::now());
 }
 
-void Services::saveChanged() {
+void Services::saveChanged()
+{
     bool usersChanged = accounts_.changed(), postsChanged = postRepo_.changed();
     bool any = usersChanged || postsChanged || commentRepo_.changed() || chatRepo_.changed() ||
                followRepo_.changed() || storyRepo_.changed() || notificationRepo_.changed() || groupRepo_.changed();
-    if (!any) return;
+    if (!any)
+        return;
     accounts_.saveIfChanged();
     postRepo_.saveIfChanged();
     commentRepo_.saveIfChanged();
@@ -101,11 +107,14 @@ void Services::saveChanged() {
     notificationRepo_.saveIfChanged();
     groupRepo_.saveIfChanged();
     saveIds();
-    if (usersChanged) index_.rebuildUsers(accounts_);
-    if (postsChanged) index_.rebuildTags(postRepo_, Time::now());
+    if (usersChanged)
+        index_.rebuildUsers(accounts_);
+    if (postsChanged)
+        index_.rebuildTags(postRepo_, Time::now());
 }
 
-void Services::saveIds() {
+void Services::saveIds()
+{
     config_.set("next.id.users", Repository<Account>::nextId())
         .set("next.id.posts", Repository<Post>::nextId())
         .set("next.id.comments", Repository<Comment>::nextId())
@@ -118,7 +127,8 @@ void Services::saveIds() {
     config_.save();
 }
 
-void Services::loadIds() {
+void Services::loadIds()
+{
     Repository<Account>::reserveIdsBelow(config_.getInt("next.id.users", 1));
     Repository<Post>::reserveIdsBelow(config_.getInt("next.id.posts", 1));
     Repository<Comment>::reserveIdsBelow(config_.getInt("next.id.comments", 1));
@@ -131,7 +141,8 @@ void Services::loadIds() {
 }
 
 // The program clock (P10, S3, X7, I7): visibility changes on the next tick, without a restart.
-void Services::tick() {
+void Services::tick()
+{
     Time now = Time::now();
     posts_.publishDue();
     history_.expire(now);
@@ -139,26 +150,35 @@ void Services::tick() {
     bus_.publish(Event::signal(EventType::ClockTick, 0));
 }
 
-bool Services::imageInUse(const std::string& path) const {
-    for (const auto& p : postRepo_.items()) {
+bool Services::imageInUse(const std::string &path) const
+{
+    for (const auto &p : postRepo_.items())
+    {
         auto imgs = p->images();
 
-        for (const auto& img : imgs) {
-            if (img == path) {
+        for (const auto &img : imgs)
+        {
+            if (img == path)
+            {
                 return true;
             }
         }
     }
 
-    for (const auto& st : storyRepo_.items()) {
-        if (st->usesImage(path)) {
+    for (const auto &st : storyRepo_.items())
+    {
+        if (st->usesImage(path))
+        {
             return true;
         }
     }
 
-    for (const auto& c : chatRepo_.items()) {
-        for (Message* m : c->messages()) {
-            if (m->usesImage(path)) {
+    for (const auto &c : chatRepo_.items())
+    {
+        for (Message *m : c->messages())
+        {
+            if (m->usesImage(path))
+            {
                 return true;
             }
         }
@@ -167,6 +187,8 @@ bool Services::imageInUse(const std::string& path) const {
     return false;
 }
 
-void Services::removeUnusedImages(const std::vector<std::string>& paths) {
-    images_.removeUnused(paths, [this](const std::string& p) { return imageInUse(p); });
+void Services::removeUnusedImages(const std::vector<std::string> &paths)
+{
+    images_.removeUnused(paths, [this](const std::string &p)
+                         { return imageInUse(p); });
 }

@@ -1,11 +1,14 @@
 #include "models/Group.h"
 
-#include <algorithm>
-
 using namespace std;
+
 Group::Group(string name, int ownerId) : name_(move(name)), ownerId_(ownerId) {}
 
-bool Group::contains(int id) const { return find(ids_.begin(), ids_.end(), id) != ids_.end(); }
+bool Group::contains(int id) const {
+    for (int x : ids_)
+        if (x == id) return true;
+    return false;
+}
 
 bool Group::addId(int id) {
     if (id <= 0 || contains(id)) return false;
@@ -14,10 +17,13 @@ bool Group::addId(int id) {
 }
 
 bool Group::removeId(int id) {
-    auto it = find(ids_.begin(), ids_.end(), id);
-    if (it == ids_.end()) return false;
-    ids_.erase(it);
-    return true;
+    for (auto it = ids_.begin(); it != ids_.end(); ++it) {
+        if (*it == id) {
+            ids_.erase(it);
+            return true;
+        }
+    }
+    return false;
 }
 
 void Group::write(BinaryWriter& out) const {
@@ -30,4 +36,4 @@ void Group::read(BinaryReader& in) {
     ownerId_ = in.readInt();
     ids_ = in.readInts();
     readExtra(in);
-}
+}   
