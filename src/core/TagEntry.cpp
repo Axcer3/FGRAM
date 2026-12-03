@@ -1,3 +1,4 @@
+#include <exception>
 #include "core/TagEntry.h"
 
 #include <istream>
@@ -30,8 +31,12 @@ std::istream& operator>>(std::istream& is, TagEntry& e) {
                 is.setstate(std::ios::failbit);
                 return is;
             }
-        e.ids_.push_back(std::stoi(word));
-    }
+try {
+    e.ids_.push_back(std::stoi(word));
+} catch (const std::exception&) {
+    is.setstate(std::ios::failbit);
+    return is;
+}    }
     if (e.ids_.empty()) is.setstate(std::ios::failbit);
     return is;
 }
