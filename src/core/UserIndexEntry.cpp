@@ -17,19 +17,49 @@ ostream& operator<<(ostream& os, const UserIndexEntry& e) {
     return os << e.username_ << ", " << e.roll_ << ", " << e.id_;
 }
 
-istream& operator>>(istream& is, UserIndexEntry& e) {
-    string line;
-    if (!getline(is, line)) return is;
+std::istream& operator>>(std::istream& is, UserIndexEntry& e) {
+    std::string line;
 
-    stringstream ss(line);
-    string name, roll, idStr;
-
-    if (!getline(ss, name, ',') ||
-        !getline(ss, roll, ',') ||
-        !getline(ss, idStr)) {
-        is.setstate(ios::failbit);
+    if (!std::getline(is, line)) {
         return is;
     }
+
+    std::stringstream ss(line);
+    std::string name, roll, id;
+
+    if (!std::getline(ss, name, ',') ||
+        !std::getline(ss, roll, ',') ||
+        !std::getline(ss, id)) {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
+
+    e.username_ = TextUtil::trim(name);
+    e.roll_ = TextUtil::trim(roll);
+
+    // Read the ID as an integer.
+    std::stringstream idStream(TextUtil::trim(id));
+
+    e.id_ = 0;
+
+    if (!(idStream >> e.id_)) {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
+
+    // Reject extra characters after the ID.
+    char extra;
+    if (idStream >> extra) {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
+
+    if (e.username_.empty() || e.id_ <= 0) {
+        is.setstate(std::ios::failbit);
+    }
+
+    return is;
+}
 
     e.username_ = TextUtil::trim(name);
     e.roll_     = TextUtil::trim(roll);
