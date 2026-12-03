@@ -12,7 +12,7 @@ class Services;
 // (I7: "a deleted post stays recoverable for five seconds"). The program clock calls expire().
 class ActionHistory {
 public:
-    static constexpr int kWindowSeconds = 5;
+    static const int kWindowSeconds = 5;
 
     explicit ActionHistory(Services& s) : s_(s) {}
     ~ActionHistory();

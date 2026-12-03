@@ -5,9 +5,6 @@
 #include "models/Group.h"
 #include "models/GroupRole.h"
 
-// A study group (X6): a private group with its own feed (the board), an owner and members.
-// Each member holds a role (Owner, Moderator or Member) and the role decides what they may
-// do, so the board never asks who the user is - only what their role allows.
 class StudyGroup : public Group {
 public:
     StudyGroup() = default;

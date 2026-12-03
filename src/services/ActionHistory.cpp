@@ -6,7 +6,7 @@ Result ActionHistory::perform(std::unique_ptr<UndoableAction> action) {
     if (!action) return Result::failure("Nothing to do.");
     Result r = action->run(s_);
     if (!r) return r;
-    commitAll();   // only the latest action can be taken back
+    commitAll();   
     pending_ = std::move(action);
     until_ = Time::now().plusSeconds(kWindowSeconds);
     return r;
