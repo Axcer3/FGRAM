@@ -1,7 +1,5 @@
 #include "models/StudyGroup.h"
 
-#include <algorithm>
-
 #include "core/TypeTag.h"
 
 StudyGroup::StudyGroup(const std::string& name, const std::string& course, int ownerId)
@@ -12,25 +10,38 @@ StudyGroup::StudyGroup(const std::string& name, const std::string& course, int o
 int StudyGroup::typeTag() const { return TypeTag::StudyGroup; }
 
 bool StudyGroup::removeMember(int userId) {
-    moderators_.erase(std::remove(moderators_.begin(), moderators_.end(), userId), moderators_.end());
+    for (auto it = moderators_.begin(); it != moderators_.end(); ++it) {
+        if (*it == userId) {
+            moderators_.erase(it);
+            break;
+        }
+    }
     return removeId(userId);
 }
 
 RoleType StudyGroup::roleOf(int userId) const {
     if (userId == ownerId()) return RoleType::Owner;
-    if (std::find(moderators_.begin(), moderators_.end(), userId) != moderators_.end()) return RoleType::Moderator;
+    for (int id : moderators_) {
+        if (id == userId) return RoleType::Moderator;
+    }
     return RoleType::Member;
 }
 
 bool StudyGroup::setModerator(int userId, bool on) {
     if (!isMember(userId) || userId == ownerId()) return false;
-    auto it = std::find(moderators_.begin(), moderators_.end(), userId);
+    bool found = false;
+    for (auto it = moderators_.begin(); it != moderators_.end(); ++it) {
+        if (*it == userId) {
+            found = true;
+            if (!on) moderators_.erase(it);
+            break;
+        }
+    }
     if (on) {
-        if (it != moderators_.end()) return false;
+        if (found) return false;
         moderators_.push_back(userId);
     } else {
-        if (it == moderators_.end()) return false;
-        moderators_.erase(it);
+        if (!found) return false;
     }
     return true;
 }
@@ -54,4 +65,4 @@ void StudyGroup::readExtra(BinaryReader& in) {
     course_ = in.readString();
     board_ = in.readStrings();
     moderators_ = in.readInts();
-}
+}   

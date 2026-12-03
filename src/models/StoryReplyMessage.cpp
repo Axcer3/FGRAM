@@ -2,8 +2,7 @@
 
 #include "core/TypeTag.h"
 
-StoryReplyMessage::StoryReplyMessage(int senderId, int receiverId, int storyId, const std::string& storyImage,
-                                     const std::string& body)
+StoryReplyMessage::StoryReplyMessage(int senderId, int receiverId, int storyId, const std::string& storyImage, const std::string& body)
     : Message(senderId, receiverId), storyId_(storyId), storyImage_(storyImage), body_(body) {}
 
 int StoryReplyMessage::typeTag() const { return TypeTag::StoryReplyMessage; }

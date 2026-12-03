@@ -4,8 +4,7 @@
 
 #include "models/Account.h"
 
-// A society's own account. It posts as the society (notices and events) and has members;
-// the member Ids and roles are a SocietyMembers record in groups.dat (X5).
+
 class SocietyAccount : public Account {
 public:
     SocietyAccount() = default;
