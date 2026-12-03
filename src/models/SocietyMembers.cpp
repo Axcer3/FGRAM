@@ -1,6 +1,5 @@
 #include "models/SocietyMembers.h"
 
-#include <algorithm>
 
 #include "core/TypeTag.h"
 
@@ -29,26 +28,21 @@ bool SocietyMembers::join(int memberId) {
 }
 
 bool SocietyMembers::leave(int memberId) {
-    // A president must transfer the role before leaving.
     if (!isMember(memberId) || isPresident(memberId))
         return false;
 
     removeId(memberId);
 
     // Remove the user's stored role.
-    roles_.erase(
-        std::remove_if(
-            roles_.begin(),
-            roles_.end(),
-            [memberId](const auto& entry) {
-                return entry.first == memberId;
-            }
-        ),
-        roles_.end()
-    );
+    for (auto it = roles_.begin(); it != roles_.end(); ++it) {
+        if (it->first == memberId) {
+            roles_.erase(it);
+            break;
+        }
+    }
 
     return true;
-}
+}   
 
 bool SocietyMembers::isMember(int memberId) const {
     return contains(memberId);
